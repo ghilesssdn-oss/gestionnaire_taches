@@ -1,0 +1,117 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gestionnaire des taches</title>
+    <link rel="stylesheet" href="../stylecss/taches.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="tout container-fluid p-0 d-flex min-vh-100">
+        <aside class="col-lg-3 col-xl-2 bg-dark">
+            <div class="sticky-lg-top vh-100">
+                <div class="offcanvas-lg offcanvas-start bg-dark text-white" tabindex="-1" id="menu"
+                    aria-labelledby="menuTitre">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title fw-bold" id="menuTitre">Mes tâches</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                            data-bs-target="#menu" aria-label="Fermer le menu"></button>
+                    </div>
+                    <div class="offcanvas-body d-flex flex-column p-3">
+                        <h1 class="h4 fw-bolder px-3 pt-2 pb-3 d-none d-lg-block">Mes tâches</h1>
+                        <nav class="nav nav-pills flex-column gap-1" aria-label="Navigation principale">
+                            <a class="nav-link text-white " aria-current="page" href="tableaudebord.html">Tableau de
+                                bord</a>
+                            <a class="nav-link text-white active" href="taches.html">Mes tâches</a>
+                            <a class="nav-link text-white" href="aujourdhui.html">Aujourd'hui</a>
+                            <a class="nav-link text-white" href="a-venir.html">A venir</a>
+                            <a class="nav-link text-white" href="en-cours.html">En cours</a>
+                            <a class="nav-link text-white" href="terminees.html">Terminées</a>
+                            <a class="nav-link text-white" href="projets.html">Projets</a>
+                            <a class="nav-link text-white" href="calendrier.html">Calendrier</a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="col-lg-9 col-xl-10 col-12">
+            <header class="d-flex align-items-center gap-2 px-3 py-2 bg-white border-bottom">
+                <button class="btn d-lg-none btn-outline-secondary" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#menu" aria-controls="menu" aria-label="Ouvrir le menu"><i
+                        class="bi bi-list fs-3"></i></button>
+                <form class="col-7 col-sm-6 col-lg-4 ms-auto" role="search">
+                    <input class="form-control border-0 bg-body-secondary rounded-3" type="search"
+                        placeholder="Rechercher une tâche..." aria-label="Rechercher une tâche">
+                </form>
+                <a class="btn position-relative" href="aujourdhui.html" aria-label="Voir les tâches du jour"><i
+                        class="bi bi-bell fs-5"></i><span
+                        class="position-absolute top-0 start-50 p-1 bg-primary border border-light rounded-circle"></span></a>
+            </header>
+            <main class="page1 p-3 p-md-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div>
+                        <h1 class="h2 fw-bolder mb-0">Mes tâches</h1>
+                        
+                    </div>
+                    <button class="btn btn-primary btn-lg fs-6" type="button" data-bs-toggle="modal"
+                        data-bs-target="#modalTache"> Ajouter une tâche</button>
+                </div>
+            </main>
+        </section>
+
+
+
+        <div class="modal fade" id="modalTache" tabindex="-1" aria-labelledby="modalTitre" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form class="modal-content" action="#" method="post">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-5 fw-bold" id="modalTitre">Ajouter une tâche</h2><button type="button"
+                            class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3"><label for="titre" class="form-label fw-semibold">Titre</label><input
+                                type="text" class="form-control" id="titre" name="titre" required></div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6"><label for="priorite"
+                                    class="form-label fw-semibold">Priorité</label><select class="form-select"
+                                    id="priorite" name="priorite">
+                                    <option value="h">Haute</option>
+                                    <option value="m" selected>Moyenne</option>
+                                    <option value="l">Basse</option>
+                                </select></div>
+                            <div class="col-sm-6"><label for="echeance"
+                                    class="form-label fw-semibold">Échéance</label><input type="date"
+                                    class="form-control" id="echeance" name="echeance"></div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-sm-6"><label for="duree" class="form-label fw-semibold">Durée estimée
+                                    (min)</label><input type="number" class="form-control" id="duree" name="duree"
+                                    min="0" step="5"></div>
+                            <div class="col-sm-6"><label for="statut"
+                                    class="form-label fw-semibold">Statut</label><select class="form-select" id="statut"
+                                    name="statut">
+                                    <option value="todo">À faire</option>
+                                    <option value="doing">En cours</option>
+                                    <option value="done">Terminée</option>
+                                </select></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer"><button type="button" class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal">Annuler</button><button type="submit"
+                            class="btn btn-primary">Enregistrer</button></div>
+                </form>
+            </div>
+        </div>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="../../partiejs/taches.js"></script>
+
+</body>
+
+</html>

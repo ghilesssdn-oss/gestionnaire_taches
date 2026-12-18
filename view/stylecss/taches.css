@@ -1,0 +1,137 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+.tout {
+    display: flex;
+      min-height: 100vh;
+
+
+}
+
+
+:root {
+    --bs-dark-rgb: 7, 7, 54;                         /* bg-dark devient bleu nuit */
+}
+
+.nav-pills {
+    --bs-nav-pills-link-active-bg: #1D4ED8;          /* bouton de la page active */
+}
+
+.nav-pills .nav-link:not(.active):hover {
+    background-color: rgba(255, 255, 255, .08);
+}
+
+.search {
+    margin-left: 65%;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 20px;
+    width: 27%;
+
+    background-color: rgb(236, 239, 240);
+}
+
+.bar {
+
+    height: 75px;
+
+}
+
+.page1 {
+    background-color: rgb(249, 251, 253);
+}
+
+.stat {
+    border: 0;
+    border-left: 4px solid;
+    box-shadow: 0 1px 2px rgba(17, 27, 51, .08)
+}
+
+.stat.vert {
+    border-left-color: #15803D
+}
+
+.stat .grand {
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.1
+}
+
+.ring {
+    --p: 60;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: conic-gradient(var(--bs-primary) calc(var(--p)*1%), #DDE3EE 0);
+    display: grid;
+    place-items: center
+}
+
+.ring span {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 1.1rem
+}
+
+.pastille {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #E8EFFD;
+    color: var(--bs-primary);
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem
+}
+
+
+.panel {
+    border: 0;
+    box-shadow: 0 1px 2px rgba(17, 27, 51, .08)
+}
+
+.tache {
+    border-left: 3px solid transparent;
+    min-height: 56px
+}
+
+.tache-h {
+    border-left-color: #C62828;
+}
+
+.tache.fait .titre {
+    text-decoration: line-through;
+    color: #5A6682;
+}
+
+.prio-h {
+    color: #C62828;
+}
+
+.prio-m {
+    color: #C2410C;
+}
+
+.prio-l {
+    color: #1D4ED8;
+}
+
+.prio-ok {
+    color: #15803D;
+}
+
+.pastille-prio {
+    font-size: .75rem;
+    font-weight: 600;
+    border: 1px solid currentColor;
+    border-radius: 1rem;
+    padding: 0 .6rem;
+}
